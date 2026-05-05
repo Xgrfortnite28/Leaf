@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaf Collection</title>
+  <meta name="description" content="Interactive botanical leaf collection with modern 3D specimen views." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="forest-atmosphere" aria-hidden="true">
+    <span class="forest-glow glow-one"></span>
+    <span class="forest-glow glow-two"></span>
+    <span class="wood-ring ring-one"></span>
+    <span class="wood-ring ring-two"></span>
+    <span class="floating-leaf leaf-a"></span>
+    <span class="floating-leaf leaf-b"></span>
+    <span class="floating-leaf leaf-c"></span>
+  </div>
+  <div class="bg-grid"></div>
+  <div class="page-shine"></div>
+
+  <header class="site-header scroll-reveal">
+    <div>
+      <p class="eyebrow">Botanical Specimen Viewer</p>
+      <h1>Leaf Collection</h1>
+      <p class="subtitle">Explore North American tree species through interactive specimens, identification notes, and clean botanical details.</p>
+      <div class="hero-pills">
+        <span>20 collected species</span>
+        <span>Interactive specimen viewer</span>
+        <span>Static presentation site</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" type="button">Light mode</button>
+      <button id="fullscreenBtn" type="button">Fullscreen specimen</button>
+      <a href="#specimens">Species carousel</a>
+    </div>
+  </header>
+
+  <main>
+    <nav class="museum-nav scroll-reveal" aria-label="Page sections">
+      <a href="#specimens">Specimens</a>
+      <a href="#compare">Compare</a>
+      <a href="#sheet">Specimen Sheet</a>
+    </nav>
+
+    <section class="hero scroll-reveal">
+      <aside class="info-card glass">
+        <p class="species-kicker">Selected specimen</p>
+        <h2 id="commonName"></h2>
+        <p id="scientificName" class="scientific"></p>
+
+        <div id="badges" class="badge-row"></div>
+
+        <div class="facts-grid">
+          <div><span>Leaf type</span><strong id="leafType"></strong></div>
+          <div><span>Margin</span><strong id="leafMargin"></strong></div>
+          <div><span>Venation</span><strong id="venation"></strong></div>
+        </div>
+
+        <article><h3>Distribution and habitat</h3><p id="habitatText"></p></article>
+        <article><h3>Uses and ecological value</h3><p id="usesText"></p></article>
+        <article><h3>Identification notes</h3><p id="uniqueText"></p></article>
+      </aside>
+
+      <section class="viewer-card glass">
+        <div class="viewer-toolbar">
+          <div class="status"><span class="dot"></span><span id="modelStatus">Loading specimen...</span></div>
+          <div class="viewer-actions">
+            <button id="rotateToggle" type="button">Pause rotation</button>
+            <button id="resetCamera" type="button">Reset view</button>
+          </div>
+        </div>
+
+        <div id="viewer" class="viewer">
+          <div class="viewer-orbit-ring"></div>
+          <div class="viewer-sheen"></div>
+          <div id="loadingOverlay" class="loading-overlay"><div class="loader"></div><p>Preparing specimen...</p></div>
+        </div>
+
+        <div class="controls-row">
+          <label>Depth <input id="depthSlider" type="range" min="0" max="0.18" step="0.01" value="0.08"></label>
+          <label>Curve <input id="curveSlider" type="range" min="0" max="0.25" step="0.01" value="0.09"></label>
+          <label>Size <input id="sizeSlider" type="range" min="2.6" max="4.7" step="0.1" value="3.8"></label>
+        </div>
+
+        <p class="viewer-help">Drag to rotate • Scroll or pinch to zoom • Transparent specimen with curved surface and studio lighting.</p>
+      </section>
+    </section>
+
+    <section id="compare" class="tools-grid scroll-reveal">
+      <section class="glass mini-panel">
+        <p class="eyebrow">Quick identification</p>
+        <div id="idPoints" class="id-points"></div>
+      </section>
+
+      <section class="glass mini-panel">
+        <p class="eyebrow">Compare species</p>
+        <div class="compare-controls">
+          <select id="compareA"></select>
+          <select id="compareB"></select>
+        </div>
+        <div id="compareBox" class="compare-box"></div>
+      </section>
+    </section>
+
+    <section id="specimens" class="carousel-section scroll-reveal">
+      <div class="section-title">
+        <div><p class="eyebrow">Species to collect</p><h2>Specimen carousel</h2></div>
+        <p>Select a species to view its interactive specimen and botanical details.</p>
+      </div>
+
+      <div id="filterChips" class="filter-chips"></div>
+      <div id="leafCarousel" class="leaf-carousel"></div>
+    </section>
+
+    <section id="sheet" class="specimen-sheet glass scroll-reveal">
+      <div>
+        <p class="eyebrow">Specimen sheet</p>
+        <h2 id="sheetTitle"></h2>
+      </div>
+      <div id="sheetGrid" class="sheet-grid"></div>
+    </section>
+  </main>
+
+  <div id="fullscreenModal" class="fullscreen-modal" aria-hidden="true">
+    <button id="closeFullscreen" type="button">Close</button>
+    <div id="fullscreenMount" class="fullscreen-mount"></div>
+  </div>
+
+  <footer><p>by Robert Hembry, Forester &amp; Teacher</p></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
